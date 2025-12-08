@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Wrapped 2025 - Yıllık İstatistikleriniz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Landing Section -->
+    <section id="landing" class="section active">
+        <div class="binary-overlay" aria-hidden="true"></div>
+        <div class="container">
+            <div class="hero">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Twitter Wrapped by zoonpolitikion</span>
+                    <span class="year">2025</span>
+                </h1>
+                <p class="hero-subtitle">O ekran süresinin hakkını verdin mi bakalım</p>
+                
+                <div class="upload-container">
+                    <div id="uploadZone" class="upload-zone">
+                        <div class="upload-icon">📦</div>
+                        <h3>Twitter Arşivinizi Yükleyin</h3>
+                        <p>ZIP dosyasını sürükleyin veya tıklayarak seçin</p>
+                        <input type="file" id="fileInput" accept=".zip" hidden>
+                        <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                            Dosya Seç
+                        </button>
+                    </div>
+                    
+                    <div class="privacy-notice">
+                        <span class="lock-icon">🔒</span>
+                        <p>Verileriniz tamamen güvendedir. Tüm işlemler yerel olarak gerçekleştirilir.</p>
+                    </div>
+                </div>
+                
+                <div class="how-to">
+                    <button class="btn-secondary" onclick="showGuide()">
+                        Twitter arşivimi nasıl indirebilirim?
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processing Section -->
+    <section id="processing" class="section">
+        <div class="container">
+            <div class="processing-content">
+                <div class="loader"></div>
+                <h2>Verileriniz Analiz Ediliyor...</h2>
+                <p id="processingStatus">ZIP dosyası açılıyor...</p>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="section">
+        <div class="container">
+            <!-- Personality Reveal -->
+            <div class="personality-reveal">
+                <div class="personality-badge">
+                    <div id="personalityEmoji" class="personality-emoji">🎭</div>
+                    <h2 id="personalityName" class="personality-name">Kişiliğiniz Belirleniyor...</h2>
+                    <p id="personalityTitle" class="personality-title"></p>
+                    <p id="personalityDesc" class="personality-description"></p>
+                    <div id="personalityCharacteristics" class="characteristics"></div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <!-- Total Tweets -->
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <h3 class="stat-label">Toplam Tweet</h3>
+                    <div id="totalTweets" class="stat-value">0</div>
+                    <p class="stat-description">Özgün tweetleriniz</p>
+                </div>
+
+                <!-- Total Engagement -->
+                <div class="stat-card">
+                    <div class="stat-icon">❤️</div>
+                    <h3 class="stat-label">Toplam Etkileşim</h3>
+                    <div id="totalEngagement" class="stat-value">0</div>
+                    <p class="stat-description">Beğeni + Yanıt + RT</p>
+                </div>
+
+                <!-- Engagement Efficiency -->
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <h3 class="stat-label">Etkileşim Verimliliği</h3>
+                    <div id="engagementEfficiency" class="stat-value">0</div>
+                    <p class="stat-description">Tweet başına beğeni</p>
+                </div>
+
+                <!-- Peak Hour -->
+                <div class="stat-card">
+                    <div class="stat-icon">🕐</div>
+                    <h3 class="stat-label">En Aktif Saat</h3>
+                    <div id="peakHour" class="stat-value">--:--</div>
+                    <p id="peakHourLabel" class="stat-description">Gece Kuşu</p>
+                </div>
+
+                <!-- Most Active Day -->
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <h3 class="stat-label">En Aktif Gün</h3>
+                    <div id="mostActiveDay" class="stat-value">-</div>
+                    <p class="stat-description">Haftanın günü</p>
+                </div>
+
+                <!-- Twitter Bestie -->
+                <div class="stat-card">
+                    <div class="stat-icon">🤝</div>
+                    <h3 class="stat-label">Twitter Kankası</h3>
+                    <div id="twitterBestie" class="stat-value">-</div>
+                    <p id="bestieDesc" class="stat-description">En çok etkileşim</p>
+                </div>
+            </div>
+
+            <!-- Content Analysis -->
+            <div class="analysis-section">
+                <h2 class="section-title">📖 İçerik Analizi</h2>
+                
+                <div class="content-grid">
+                    <!-- Word Cloud -->
+                    <div class="content-card">
+                        <h3>En Çok Kullanılan Kelimeler</h3>
+                        <div id="wordCloud" class="word-cloud"></div>
+                    </div>
+
+                    <!-- Top Emojis -->
+                    <div class="content-card">
+                        <h3>En Sevdiğiniz Emojiler</h3>
+                        <div id="topEmojis" class="emoji-list"></div>
+                    </div>
+
+                    <!-- Top Hashtags -->
+                    <div class="content-card">
+                        <h3>En Popüler Konu Başlıkları</h3>
+                        <div id="topHashtags" class="hashtag-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-section">
+                <h2 class="section-title">📈 Aktivite Analizi</h2>
+                
+                <div class="chart-container">
+                    <h3>Saatlik Aktivite Dağılımı</h3>
+                    <canvas id="hourlyChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Haftalık Aktivite</h3>
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Special Moments -->
+            <div id="specialMoments" class="special-moments">
+                <h2 class="section-title">✨ Özel Anlar</h2>
+                <div id="specialMomentsContent"></div>
+            </div>
+
+            <!-- Share Button -->
+            <div class="share-section">
+                <button class="btn-share" onclick="shareResults()">
+                    Paylaş 🔗
+                </button>
+                <button class="btn-secondary" onclick="restart()">
+                    Yeni Analiz
+                </button>
+                <p id="shareStatus" class="share-status"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide Modal -->
+    <div id="guideModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGuide()">&times;</span>
+            <h2>Twitter Arşivinizi Nasıl İndirebilirsiniz?</h2>
+            
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Twitter/X'e Giriş Yapın</h3>
+                        <p>Bilgisayarınızdan <strong>twitter.com</strong> veya <strong>x.com</strong> adresine gidin</p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Ayarlar'a Gidin</h3>
+                        <p><strong>Ayarlar ve Gizlilik</strong> → <strong>Hesabınız</strong> → <strong>Verilerinizi İndirin</strong></p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>İstek Gönderin</h3>
+                        <p>Şifrenizi girin ve <strong>Arşiv İste</strong> butonuna tıklayın</p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>E-posta Bekleyin</h3>
+                        <p>Twitter, 24-48 saat içinde size bir e-posta gönderecek</p>
+                    </div>
+                </div>
+
+                <div class="guide-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>ZIP Dosyasını İndirin</h3>
+                        <p>E-postadaki linke tıklayıp arşivinizi <strong>.zip</strong> formatında indirin</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-note">
+                <p><strong>💡 Not:</strong> Arşiviniz hazır olduğunda bu sayfaya dönüp ZIP dosyasını yükleyebilirsiniz!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="footer-credit">
+               <span class="footer-author">zoonpolitikion</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- html2canvas for rendering shareable image -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    
+    <!-- Main App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
