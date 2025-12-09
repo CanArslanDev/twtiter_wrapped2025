@@ -187,7 +187,7 @@ def analyze_twitter_archive():
 
 if __name__ == '__main__':
     print(">> Twitter Wrapped API baslatiliyor...")
-    print(">> API: http://localhost:5000")
-    print(">> Health check: http://localhost:5000/api/health")
-    print(">> Upload endpoint: http://localhost:5000/api/analyze")
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    print(">> API: http://localhost:5005")
+    print(">> Health check: http://localhost:5005/api/health")
+    print(">> Upload endpoint: http://localhost:5005/api/analyze")
+    app.run(debug=True, host='0.0.0.0', port=5005)
